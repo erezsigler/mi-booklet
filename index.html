@@ -558,7 +558,7 @@ const kindOf = id => id.startsWith('w-') ? 'דף עבודה' : 'דף חלוקה'
 const sessOf = id => SESSIONS.find(s => s.info.includes(id) || s.ex.includes(id));
 const PRE = 'w-0-1'; // דף ההכנה המוקדמת: בתפריט הראשי, לפני המפגשים
 const KEYS = {}, LABELS = {};
-const FB_URL = ''; // כתובת ה-Web App של Apps Script שמוסיפה שורה לגיליון המשוב
+const FB_URL = 'https://script.google.com/macros/s/AKfycbyPX_DBgHu3Btl0ICZ09tidr6Arn39WJC-HgHGmBGDp8aOINebrsWE9qiRGBJFlhuJ8/exec'; // כתובת ה-Web App של Apps Script שמוסיפה שורה לגיליון המשוב
 const FB_KEYS = [0,1,2,3].flatMap(i => ['fbm'+i+'-s','fbm'+i+'-c']).concat([0,1,2,3,4].flatMap(i => ['fbp'+i+'-s','fbp'+i+'-c']), ['fb-use','fb-one','fb-imp','fb-rec','fb-why']);
 function letterState(){ const el = document.getElementById('letterstate'); if (!el) return; const t = get('w34-sent'); el.textContent = t ? 'המכתב תוזמן ב-' + t + ' ויגיע למייל בעוד חודש. אפשר לשלוח שוב אם שינית משהו.' : 'המכתב יגיע למייל שלך בעוד חודש. עד אז הוא נשמר בגיליון של ארז.'; }
 function sendLetter(btn){
