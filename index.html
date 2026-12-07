@@ -69,6 +69,7 @@ textarea{min-height:88px;resize:vertical}
 .cover h1{margin:0 0 4px;color:var(--old)}
 .cover p{margin:0;color:var(--old);font-weight:500}
 .sess{display:block;text-decoration:none;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:16px 18px;margin:12px 0}
+.sess.pre{background:var(--pebox);border-color:#EDB48A}.sess.pre .n{font-size:20px}
 .sess .n{font-size:22px;font-weight:800;color:var(--ol)}
 .sess .d{color:var(--quote);font-weight:700;font-size:15px}
 .sess .c{color:var(--mu);font-size:15px}
@@ -125,6 +126,7 @@ h2 span{text-decoration:underline;text-decoration-color:var(--sage);text-decorat
 .tag{border:1.5px solid var(--peline)}
 .end{position:relative;margin:34px calc(-1*max(4vw,16px)) -64px;height:96px;overflow:hidden}
 .end svg{position:absolute;inset:auto 0 0 0;width:100%;height:96px}
+.fbsend{margin:26px 0 6px;text-align:center}.sendfb{font:inherit;font-weight:700;font-size:17px;color:#fff;background:#596B50;border:0;border-radius:999px;padding:13px 30px;cursor:pointer}.sendfb:disabled{opacity:.6}.fbsend .muted{margin-top:10px}
 .sprig{display:block;width:auto;max-width:min(56%,230px);max-height:170px;height:auto;margin:22px auto 0}
 .venn img{display:block;width:100%;height:auto}
 .venn.wide{max-width:100%}
@@ -138,7 +140,10 @@ p.en{display:block;margin:-6px 0 10px;text-align:start;direction:rtl}
 .ctr{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:8px 0;align-items:start}
 .ctn b{color:var(--ol);font-size:17px}.kw{font-size:14px;color:var(--quote);font-weight:700}.ctr .say{margin:4px 0 0;background:var(--pebox);border:0}
 .bingo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 18px}
-.bc{aspect-ratio:1;border-radius:18px;border:1.5px solid var(--peline);background:var(--card);cursor:pointer;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .15s}
+.bc{border-radius:18px;border:1.5px solid var(--peline);background:var(--card);padding:6px;display:flex;flex-direction:column;align-items:stretch;gap:4px;transition:background .15s}
+.bc .bt{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:2px}
+.bc textarea{width:100%;box-sizing:border-box;font:inherit;font-size:13px;line-height:1.35;border:1px dashed var(--peline);border-radius:10px;background:#fff;padding:5px 6px;resize:vertical;min-height:62px;color:var(--ink,#333)}
+.bc.on textarea{border-color:#fff}
 .bc b{color:var(--old);font-size:15px;line-height:1.2}.bc.on{background:#ED9C67;border-color:#ED9C67}.bc.on b,.bc.on .en{color:#fff}
 .drum{padding-inline-start:26px}.dr{width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
 .dr span{flex:1 1 220px}.dr em{display:none;font-style:normal;font-weight:800;font-size:14px;color:#fff;background:var(--ol);border-radius:10px;padding:1px 10px}.dr.on em{display:inline-block}
@@ -187,7 +192,7 @@ const tallyRound = n => `<div class="tr"><div class="h"><span>סבב ${n}</span>
 ${w('t13-'+n+'-best','שיקוף/שאלה טובים במיוחד',2)}</div>`;
 
 const ct = (n,en,kw,ex) => `<div class="ctr"><div class="ctn"><b>${n}</b><span class="en">${en}</span></div><div><div class="kw">${kw}</div><div class="say">${ex}</div></div></div>`;
-const bingo = (id,cells) => `<div class="bingo" data-board="${id}">${cells.map((c,i) => `<button class="bc" data-b="bingo-${id}-${i}"><b>${c[0]}</b>${c[1]?`<span class="en">${c[1]}</span>`:''}</button>`).join('')}</div>`;
+const bingo = (id,cells) => `<div class="bingo" data-board="${id}">${cells.map((c,i) => `<div class="bc" data-b="bingo-${id}-${i}"><button class="bt" type="button"><b>${c[0]}</b>${c[1]?`<span class="en">${c[1]}</span>`:''}</button><textarea data-k="bingo-${id}-${i}-t" rows="3" placeholder="המשפט ששמעתי" aria-label="המשפט ששמעתי: ${c[0]}"></textarea></div>`).join('')}</div>`;
 const DRUM = [['״אני שותה כמו כולם, זה לא באמת בעיה.״','שימור'],['״הייתי רוצה להתעורר בבוקר בלי כאב ראש.״','רצון'],['״פעם הייתי עובר שבוע שלם בלי לשתות.״','תיאור עבר'],['״אם אין בירה בבית, אני יכול לוותר.״','יכולת'],['״אין סיכוי שאני מוותר על הבירה עם החבר׳ה בשישי.״','שימור'],['״אם אמשיך ככה, אאבד את העבודה.״','סיבות'],['״מהשבוע אני לא קונה אלכוהול הביתה.״','מחויבות'],['״אשתי פשוט מגזימה.״','שימור'],['״אני חייב לעשות עם זה משהו.״','צורך'],['״הרופא אומר שאני חייב להפסיק.״','מה שאחרים רוצים'],['״אני מוכן לנסות שבוע בלי לשתות.״','הפעלה'],['״בבוקר אחרי ערב בלי לשתות אני מרגיש אחרת.״','סיבות (אזור אפור)'],['״השבוע לא שתיתי שלושה ערבים.״','צעדים'],['״מה זה משנה, גם ככה הכבד שלי כבר הרוס.״','שימור'],['״אולי אנסה לשתות רק בסופי שבוע.״','הפעלה'],['״כמה בכלל נחשב יותר מדי?״','שאלה'],['״חשוב לי שהילדים לא יראו אותי שיכור.״','סיבות'],['״אני לא מסוגל לעבור ערב בלי כוס.״','שימור'],['״הייתי רוצה להיות נוכח יותר בבית.״','רצון'],['״כבר דיברתי עם אשתי שלא תקנה יין.״','צעדים']];
 const choice = (k,label,opts,col,lo,hi) => `<div class="w"><label>${label}</label><div class="opts${col?' col':''}" data-o="${k}" data-l="${label}">${lo?`<small>${lo}</small>`:''}${opts.map(o => `<button data-val="${o}">${o}</button>`).join('')}${hi?`<small>${hi}</small>`:''}</div></div>`;
 const cnt = (k,label) => `<div class="cnt"><span class="l">${label}</span><button class="cb" data-c="${k}" data-d="-1" aria-label="פחות">−</button><output data-v="${k}">0</output><button class="cb" data-c="${k}" data-d="1" aria-label="עוד">+</button></div>`;
@@ -196,7 +201,7 @@ const wk = (n,t,goal,ex,ap,ob) => `${h2('w-3-3-w'+n,'שבוע '+n+' · '+t)}<div
 const rateRow = (k,t) => `<div class="rate"><b>${t}</b>${choice(k+'-s','שביעות רצון',['1','2','3','4','5'])}${choice(k+'-c','תרומה לעבודתי',['1','2','3','4','5'])}</div>`;
 
 const SESSIONS = [
- {id:'s1', n:'מפגש 1', date:'22.12.2026', info:['d-1-1','d-1-2','d-1-3'], ex:['w-0-1','w-1-1','w-1-2','w-1-3','w-1-4']},
+ {id:'s1', n:'מפגש 1', date:'22.12.2026', info:['d-1-1','d-1-2','d-1-3'], ex:['w-1-1','w-1-2','w-1-3','w-1-4']},
  {id:'s2', n:'מפגש 2', date:'29.12.2026', info:['d-2-1'], ex:['w-2-1','w-2-2','w-2-3']},
  {id:'s3', n:'מפגש 3', date:'19.1.2027', info:['d-3-1','d-3-2'], ex:['w-3-1','w-3-2','w-3-3','w-3-4','w-3-5']}
 ];
@@ -391,7 +396,7 @@ ${h2('d-2-1-like','להבחין בין שפת שינוי למה שדומה לה'
 
 'w-2-1': {num:'2.1', tag:'מפגש 2', name:'בינגו שפת שינוי', title:'בינגו שפת שינוי',
  quote:'״לאן שתכוונו את תשומת לבכם, לשם תלך האנרגיה.״ (אוטו שרמר)',
- html:`<p class="muted">לחצו על משבצת כדי לסמן אותה. שורה מלאה, טור או אלכסון הם בינגו.</p>
+ html:`<p class="muted">כתבו בכל משבצת את המשפט ששמעתן, והמשבצת תסומן. שורה מלאה, טור או אלכסון הם בינגו.</p>
 ${h2('w-2-1-a','לוח א')}
 ${bingo('a',[['רצון','Desire'],['יכולת','Ability'],['סיבות','Reasons'],['צורך','Need'],['שפת שינוי אחרת',''],['מחויבות','Commitment'],['הפעלה','Activation'],['צעדים','Taking steps'],['שפת שינוי אחרת','']])}
 ${h2('w-2-1-b','לוח ב')}
@@ -510,7 +515,8 @@ ${h2('w-3-5-imp','הצעות לשיפור')}
 ${w('fb-imp','הצעות לשיפור',4)}
 ${h2('w-3-5-rec','המלצה')}
 ${choice('fb-rec','הייתי ממליצה על הסדנה לעמיתה:',['כן','לא'],0)}
-${w('fb-why','הסיבה:',2)}`}
+${w('fb-why','הסיבה:',2)}
+<div class="fbsend"><button class="sendfb" id="sendfb">שליחת המשוב לארז</button><p class="muted" id="fbstate"></p></div>`}
 };
 
 /* ---------- storage ---------- */
@@ -522,7 +528,21 @@ const put = (k,v) => { try { localStorage.setItem(PFX+k,v); return true; } catch
 const app = document.getElementById('app'), bar = document.getElementById('bar'), toast = document.getElementById('toast');
 const kindOf = id => id.startsWith('w-') ? 'דף עבודה' : 'דף חלוקה';
 const sessOf = id => SESSIONS.find(s => s.info.includes(id) || s.ex.includes(id));
+const PRE = 'w-0-1'; // דף ההכנה המוקדמת: בתפריט הראשי, לפני המפגשים
 const KEYS = {}, LABELS = {};
+const FB_URL = ''; // כתובת ה-Web App של Apps Script שמוסיפה שורה לגיליון המשוב
+const FB_KEYS = [0,1,2,3].flatMap(i => ['fbm'+i+'-s','fbm'+i+'-c']).concat([0,1,2,3,4].flatMap(i => ['fbp'+i+'-s','fbp'+i+'-c']), ['fb-use','fb-one','fb-imp','fb-rec','fb-why']);
+function fbState(){ const el = document.getElementById('fbstate'); if (!el) return; const t = get('fb-sent'); el.textContent = t ? 'המשוב נשלח ב-' + t + '. אפשר לשלוח שוב אם שינית משהו.' : 'המשוב נשלח לארז בלי שם.'; }
+function sendFb(btn){
+ const values = FB_KEYS.map(k => get(k) || '');
+ if (!values.some(v => v)) { say('עוד לא מילאת את המשוב'); return; }
+ if (!FB_URL) { say('השליחה עוד לא מחוברת'); return; }
+ btn.disabled = true; btn.textContent = 'שולחת...';
+ fetch(FB_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({values})})
+  .then(() => { put('fb-sent', new Date().toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})); say('המשוב נשלח, תודה!'); })
+  .catch(() => say('השליחה לא הצליחה. בדקי חיבור לאינטרנט ונסי שוב.'))
+  .finally(() => { btn.disabled = false; btn.textContent = 'שליחת המשוב לארז'; fbState(); });
+}
 for (const id in SHEETS) { const h = SHEETS[id].html; KEYS[id] = [...h.matchAll(/data-(?:k|o)="([^"]+)"/g)].map(m => m[1]).concat(id+'-notes'); for (const m of h.matchAll(/data-o="([^"]+)" data-l="([^"]+)"/g)) LABELS[m[1]] = m[2]; for (const m of h.matchAll(/<label for="f-([^"]+)">([\s\S]*?)<\/label>/g)) LABELS[m[1]] = m[2]; LABELS[id+'-notes'] = 'ההערות שלי'; }
 for (const m of Object.values(SHEETS).map(x=>x.html).join('').matchAll(/<div class="rate"><b>([^<]+)<\/b><div class="w"><label>[^<]*<\/label><div class="opts" data-o="([^"]+)-s"/g)) { LABELS[m[2]+'-s'] = m[1]+' · שביעות רצון'; LABELS[m[2]+'-c'] = m[1]+' · תרומה לעבודתי'; }
 for (const n of [1,2,3]) LABELS['p01-w'+n] = 'המיסתורין שלי · '+n;
@@ -538,6 +558,7 @@ function home(){
 <g stroke="#596B50" stroke-width="3" fill="none" stroke-linecap="round"><path d="M520 300 C515 250 525 215 540 185"/><path d="M528 250 C505 240 495 222 497 206"/><path d="M534 222 C556 214 566 198 565 182"/></g>
 <g fill="#ED9C67"><circle cx="540" cy="180" r="9"/><circle cx="496" cy="202" r="7"/><circle cx="566" cy="178" r="7"/></g></svg>
 <div class="ct"><h1>חוברת הסדנה</h1><p>ראיון מוטיבציוני · ${FOOT.split(' · ')[0]}</p></div></div>
+<a class="sess pre" href="#${PRE}"><div class="n">${SHEETS[PRE].name}</div><div class="d">לפני מפגש 1</div><div class="c">${SHEETS[PRE].title}${written(PRE)?' · <span class="wr">✎ כתבת כאן</span>':''}</div></a>
 ${SESSIONS.map(s => { const n = s.info.length + s.ex.length; return `<a class="sess" href="#${s.id}"><div class="n">${s.n}</div><div class="d">${s.date}</div><div class="c">${n ? `${s.info.length} דפי מידע · ${s.ex.length} תרגילים` : 'הדפים יתווספו לקראת המפגש'}</div></a>`; }).join('')}
 <div class="homechips"><a class="chip" href="#mine">✎ הכתיבה שלי</a></div>
 <p class="muted">מה שכותבים בחוברת נשמר רק בטלפון הזה, בדפדפן שבו היא נפתחה.</p>
@@ -557,7 +578,7 @@ ${SPRIG}<div class="foot">${FOOT}</div>${END}`;
 function mine(){
  bar.innerHTML = `<a class="ib" href="#">‹ ראשי</a><span class="t">הכתיבה שלי</span>`;
  let all = '', html = '';
- for (const s of SESSIONS) for (const id of s.info.concat(s.ex)) {
+ for (const id of [PRE].concat(...SESSIONS.map(s => s.info.concat(s.ex)))) {
   const items = KEYS[id].map(k => [k, (get(k)||'').trim()]).filter(x => x[1]);
   if (!items.length) continue;
   const d = SHEETS[id], head = `${kindOf(id)} ${d.num} · ${d.name}`;
@@ -573,7 +594,7 @@ ${SPRIG}<div class="foot">${FOOT}</div>${END}`;
 }
 
 function sheet(id){
- const d = SHEETS[id], s = sessOf(id), list = s.info.concat(s.ex), i = list.indexOf(id);
+ const d = SHEETS[id], s = sessOf(id) || {id:'', n:'ראשי', info:[], ex:[]}, list = id === PRE ? [PRE] : s.info.concat(s.ex), i = list.indexOf(id);
  const prev = list[i-1], next = list[i+1];
  bar.innerHTML = `<a class="ib" href="#${s.id}">‹ ${s.n}</a><span class="t">${d.num} · ${d.name}</span><button class="lnk" data-h="${id}" aria-label="העתקת קישור לדף">${LINK}</button>`;
  app.innerHTML = `${BLOB}<div class="hdr"><span>סדנת ראיון מוטיבציוני · ${kindOf(id)} ${d.num} · ${d.name}</span><span class="tag">${d.tag}</span></div>
@@ -590,6 +611,7 @@ function fill(){
  for (const g of app.querySelectorAll('.opts')) { const v = get(g.dataset.o); for (const b of g.querySelectorAll('button')) b.classList.toggle('on', b.dataset.val === v); }
  for (const b of app.querySelectorAll('.bc')) b.classList.toggle('on', get(b.dataset.b) === '1');
  ratios();
+ fbState();
 }
 function ratios(){
  for (const o of app.querySelectorAll('output[data-r]')) {
@@ -622,19 +644,22 @@ document.addEventListener('input', e => {
  const k = e.target.dataset && e.target.dataset.k; if (!k) return;
  const ok = put(k, e.target.value);
  const s = app.querySelector(`[data-s="${k}"]`); if (s) s.textContent = ok ? 'נשמר בטלפון הזה' : 'לא ניתן לשמור בדפדפן הזה';
+ const cell = e.target.closest('.bc'); if (cell && e.target.value.trim() && !cell.classList.contains('on')) cell.querySelector('.bt').click();
 });
 document.addEventListener('click', e => {
  const c = e.target.closest('.cb');
  if (c) { const k = c.dataset.c, v = Math.max(0, +(get(k)||0) + +c.dataset.d); put(k, String(v)); const o = app.querySelector(`output[data-v="${k}"]`); if (o) o.textContent = v; ratios(); return; }
  const o = e.target.closest('.opts button');
  if (o) { const g = o.parentNode, v = o.classList.contains('on') ? '' : o.dataset.val; put(g.dataset.o, v); for (const b of g.querySelectorAll('button')) b.classList.toggle('on', b.dataset.val === v); return; }
- const bc = e.target.closest('.bc');
+ const bc = e.target.closest('textarea') ? null : e.target.closest('.bc');
  if (bc) { const on = !bc.classList.contains('on'); bc.classList.toggle('on', on); put(bc.dataset.b, on ? '1' : ''); if (on) { const cells = [...bc.parentNode.children].map(x => x.classList.contains('on')); const L = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]; if (L.some(l => l.includes([...bc.parentNode.children].indexOf(bc)) && l.every(i => cells[i]))) say('בינגו! 🎉'); } return; }
  const cl = e.target.closest('[data-clear]');
- if (cl) { for (const b of app.querySelectorAll('.bc')) { b.classList.remove('on'); put(b.dataset.b, ''); } return; }
+ if (cl) { for (const b of app.querySelectorAll('.bc')) { b.classList.remove('on'); put(b.dataset.b, ''); } for (const t of app.querySelectorAll('.bc textarea')) { t.value = ''; put(t.dataset.k, ''); } return; }
  const dr = e.target.closest('.dr');
  if (dr) { dr.classList.toggle('on'); return; }
  if (e.target.closest('#drall')) { const all = [...app.querySelectorAll('.dr')], show = !all.every(x => x.classList.contains('on')); all.forEach(x => x.classList.toggle('on', show)); return; }
+ const sf = e.target.closest('#sendfb');
+ if (sf) { sendFb(sf); return; }
  const l = e.target.closest('.lnk');
  if (l) {
   const url = (BASE || location.href.split('#')[0]) + '#' + l.dataset.h;
