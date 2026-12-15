@@ -134,6 +134,7 @@ h2 span{text-decoration:underline;text-decoration-color:var(--sage);text-decorat
 .wr{display:inline-block;margin-inline-start:6px;font-size:12px;font-weight:700;color:var(--quote);background:var(--pebox);border-radius:10px;padding:0 7px;vertical-align:2px}
 .mine h3{margin-top:26px}.mine .item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:8px 0;white-space:pre-wrap}
 .mine .item b{display:block;color:var(--old);font-size:14px;white-space:normal}
+.plan{display:flex;flex-direction:column;gap:8px;margin:10px 0}.pl{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1.5px solid var(--peline);border-radius:16px;padding:8px 12px}.pl a{color:var(--old);text-decoration:none;font-weight:700}.pl a small{display:block;color:var(--mu);font-weight:500;font-size:13px}
 .homechips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
 .en{display:block;font-size:12px;color:var(--mu);font-weight:500;direction:ltr}
 p.en{display:block;margin:-6px 0 10px;text-align:start;direction:rtl}
@@ -227,10 +228,11 @@ const q4 = (p,items) => `<ol class="steps">${items.map((t,i) => `<li><b>${t[0]}<
 const wk = (n,t,goal,ex,ap,ob) => `${h2('w-3-3-w'+n,'שבוע '+n+' · '+t)}<div class="wk"><p><b>מטרה:</b> ${goal}</p><h3>תרגיל</h3><p>${ex}</p><h3>יישום</h3><p>${ap}</p><h3>התבוננות</h3><p>${ob}</p>${w('w33-'+n,'ההתבוננות שלי',3)}</div>`;
 const rateRow = (k,t) => `<div class="rate"><b>${t}</b>${choice(k+'-s','שביעות רצון',['1','2','3','4','5'])}${choice(k+'-c','תרומה לעבודתי',['1','2','3','4','5'])}</div>`;
 
+const PLAN = [['יצירת קשר: המורה האהוב','w-3-3-w1'],['התמקדות: סדרי עדיפויות','w-3-3-w2'],['הפקה: שפת שינוי','w-3-3-w3'],['תכנון: צעד ראשון','w-3-3-w4'],['אנה: רפלקס התיקון','w-3-2-c1'],['יואב: חמלה והעצמה','w-3-2-c2'],['שחר: אמביוולנטיות','w-3-2-c3'],['הצעד הבא: בחירה מהתפריט','d-3-1-menu']];
 const SESSIONS = [
  {id:'s1', n:'מפגש 1', date:'22.12.2026', info:['d-1-1','d-1-2','d-1-3','d-1-4'], ex:['w-1-1','w-1-2','w-1-3','w-1-4']},
- {id:'s2', n:'מפגש 2', date:'29.12.2026', info:['d-2-1'], ex:['w-2-1','w-2-2','w-2-3']},
- {id:'s3', n:'מפגש 3', date:'19.1.2027', info:['d-3-1'], ex:['w-3-1','w-3-2','w-3-3','w-3-4','w-3-5']}
+ {id:'s2', n:'מפגש 2', date:'29.12.2026', info:['d-2-1','d-2-2'], ex:['w-2-1','w-2-2','w-2-3','w-2-4']},
+ {id:'s3', n:'מפגש 3', date:'19.1.2027', info:['d-3-1'], ex:['w-3-1','w-3-2','w-3-3','w-3-4','w-3-5','w-3-6']}
 ];
 
 const SHEETS = {
@@ -421,6 +423,22 @@ ${h2('d-2-1-like','להבחין בין שפת שינוי למה שדומה לה'
 <div class="box"><ul><li><b>תיאור של התנהגות בעבר:</b> ״פעם הייתי מגיע כל יום.״</li><li><b>מה שאחרים רוצים:</b> ״היועצת אומרת שאני חייב להגיע.״</li></ul>
 <p>לפעמים המראיינת שומעת שפת שינוי שעוד לא נאמרה במפורש. זה סימן טוב: היא כנראה במרחק שאלה אחת או שיקוף אחד.</p></div>`},
 
+'d-2-2': {num:'2.2', tag:'מפגש 2', name:'שלבי השינוי ומאזן החלטות', title:'שלבי השינוי ומאזן החלטות',
+ quote:'״חקלאי בינוני מגדל יבול. חקלאי טוב מגדל אדמה.״ (פתגם יפני)',
+ html:`<p>המודל הטרנס־תיאורטי של פרוצ׳סקה ודיקלמנטה מתאר חמישה שלבים. השלב הוא מצב שמשתנה, לא תכונה, והוא ספציפי להתנהגות ולמטרה. MI מתאים לכל השלבים.</p>
+${h2('d-2-2-stages','שלבי השינוי והתערבות מותאמת')}
+<div class="scroll"><table class="tb"><thead><tr><th>שלב</th><th>האדם</th><th>המראיינת</th></tr></thead>
+<tbody><tr><td>טרום הרהור</td><td>עוד לא שוקל שינוי</td><td>יצירת קשר והקשבה; מידע רק ברשות</td></tr>
+<tr><td>הרהור</td><td>שוקל בעד ונגד</td><td>הפקה: שני הצדדים, חיזוק שפת שינוי</td></tr>
+<tr><td>הכנה</td><td>מתחייב ומתכנן</td><td>תכנון: שאלת מפתח, אפשרויות, צעד ראשון</td></tr>
+<tr><td>פעולה</td><td>עושה צעדים</td><td>חיזוק הצעדים והמסוגלות</td></tr>
+<tr><td>שימור</td><td>ההתנהגות נעשית שגרה</td><td>חיזוק; מעידה כלמידה</td></tr></tbody></table></div>
+${h2('d-2-2-balance','מאזן החלטות')}
+<div class="scroll"><table class="tb"><thead><tr><th></th><th>יתרונות</th><th>חסרונות</th></tr></thead>
+<tbody><tr><td>השינוי</td><td><b>1</b> · שפת שינוי</td><td>3</td></tr>
+<tr><td>המצב הקיים</td><td>2</td><td><b>4</b> · שפת שינוי</td></tr></tbody></table></div>
+<div class="box"><p>מאזן מלא מתאים כשבוחרים להישאר ניטרליות. כשמכוונים לשינוי, מפיקים ומחזקים את משבצות 1 ו־4: יתרונות השינוי וחסרונות המצב הקיים.</p></div>`},
+
 'w-2-1': {num:'2.1', tag:'מפגש 2', name:'בינגו שפת שינוי', title:'בינגו שפת שינוי',
  quote:'״לאן שתכוונו את תשומת לבכם, לשם תלך האנרגיה.״ (אוטו שרמר)',
  html:`<p class="muted">כתבו בכל משבצת את המשפט ששמעתן, והמשבצת תסומן. שורה מלאה, טור או אלכסון הם בינגו.</p>
@@ -455,6 +473,32 @@ ${h2('w-2-3-s2','שלב 2: להקשיב ולהגיב מהאוזניים (EARS) (
 ${h2('w-2-3-s3','שלב 3: קדימה (כ־4 דקות)')}
 <p>המסכמת אוספת את ההיגדים לסיכום אחד, כמו זר פרחים, בונה ממנה סיכום ומסיימת בשאלה ״אז מה את חושבת שתעשי?״. הדוברת עונה, והקבוצה מקשיבה בעניין.</p>
 <div class="box"><p>בדקה שנשארה: הדוברת משתפת בקצרה איך היה לה, איך הרגישה, מה היה בעל ערך בשבילה ומה לא. אחר כך עוברות לסבב 2.</p></div>`},
+
+'w-2-4': {num:'2.4', tag:'הכנה למפגש 3', name:'תרגול עד מפגש 3', title:'תרגול עד מפגש 3',
+ quote:'״אין אדם שאין לו מוטיבציה.״ (מילר ורולניק)',
+ html:`<p>בשלושת השבועות עד המפגש הבא נסו כלי אחד בכל שבוע, בשיחה עם מטופל שאינו מאתגר במיוחד. אחרי השיחה רשמו איך היה, ובעיקר אילו היגדי שינוי עלו, אם עלו. מפגש 3 ייפתח בשיתוף מההתנסות.</p>
+<div class="chips"><a class="chip" href="#w-2-4-w1">שבוע 1 · הסרגל</a><a class="chip" href="#w-2-4-w2">שבוע 2 · שאלות הפקה</a><a class="chip" href="#w-2-4-w3">שבוע 3 · תגובה לשפת שינוי</a></div>
+${h2('w-2-4-w1','שבוע 1 · הסרגל')}
+<p>בחרו שינוי שהמטופל כבר מדבר עליו ושאלו:</p>
+<div class="say">״בסולם של 0 עד 10, כש־0 זה ׳בכלל לא חשוב׳ ו־10 זה ׳חשוב ביותר׳, כמה חשוב לך לעשות את השינוי הזה?״</div>
+<p>אחרי התשובה, למשל 4: ״ולמה אמרת 4 ולא מספר נמוך יותר?״. שקפו את מה שעולה.</p>
+<div class="box"><p>שאלו תמיד כלפי מטה, כי השאלה ״למה 4 ולא 8?״ מזמינה שפת שימור.</p></div>
+<h3>סרגל ביטחון (מסוגלות)</h3>
+<p>אותו מבנה, על היכולת לעשות את השינוי. שאלו:</p>
+<div class="say">״בסולם של 0 עד 10, כש־0 זה ׳בכלל לא בטוחה׳ ו־10 זה ׳בטוחה לגמרי׳, כמה את בטוחה שתצליחי, אם תחליטי לעשות את השינוי הזה?״</div>
+<p>אחרי התשובה, למשל 3: ״ולמה אמרת 3 ולא מספר נמוך יותר?״. התשובה מזמינה שפת יכולת: חוזקות, הצלחות קודמות ומה שיכול לעזור. שקפו אותה.</p>
+${w('w24-1-heard','היגדי השינוי ששמעתי, מילה במילה',3)}${w('w24-1-work','מה עבד, ומה הייתי עושה אחרת',3)}
+${h2('w-2-4-w2','שבוע 2 · שאלות הפקה')}
+<p>בחרו דרך אחת, שאלו, שקפו ושאלו ״מה עוד?״:</p>
+<ul><li><b>מבט לאחור:</b> ״איך היו הדברים לפני שזה התחיל?״</li>
+<li><b>מבט קדימה:</b> ״אם השינוי יקרה, איך החיים שלך ייראו בעוד שנה?״</li>
+<li><b>מקרי קיצון:</b> ״מה הדבר הכי טוב שיכול לקרות אם תעשי את השינוי?״, ״ומה הכי מדאיג אותך אם הכול יישאר כמו שהוא?״</li></ul>
+${w('w24-2-heard','היגדי השינוי ששמעתי, מילה במילה',3)}${w('w24-2-work','מה עבד, ומה הייתי עושה אחרת',3)}
+${h2('w-2-4-w3','שבוע 3 · תגובה לשפת שינוי')}
+<p>כשעולה היגד שינוי, הגיבו אליו באחת משלוש התגובות, ושימו לב מה האדם אומר אחריה:</p>
+<div class="box"><ul><li><b>הרחבה:</b> שאלה שמבקשת עוד פרטים או דוגמה. ״באיזה אופן?״, ״מתי זה קרה לאחרונה?״</li><li><b>חיזוק:</b> הערכה, הסכמה או עידוד. ״את מכירה טוב מה עובד בשבילך.״</li><li><b>שיקוף:</b> רצוי שיקוף מורכב, שמוסיף משמעות. ״את עושה זאת בשבילך עצמך, אך גם בשביל המשפחה שלך...״.</li></ul></div>
+<p>בסוף השיחה, אם מתאים, אספו את ההיגדים לסיכום קצר ושאלו: ״אז מה את חושבת שתעשי?״</p>
+${w('w24-3-heard','היגדי השינוי ששמעתי, מילה במילה',3)}${w('w24-3-work','מה עבד, ומה הייתי עושה אחרת',3)}`},
 
 'd-1-3': {num:'1.3', tag:'מפגש 1', name:'ארבע המשימות', title:'ארבע המשימות',
  quote:'״חלק מתפקידו של המדריך הוא לשמור עין על האופק.״ (מילר ורולניק)',
@@ -544,7 +588,16 @@ ${w('fb-imp','הצעות לשיפור',4)}
 ${h2('w-3-5-rec','המלצה')}
 ${choice('fb-rec','הייתי ממליצה על הסדנה לעמיתה:',['כן','לא'],0)}
 ${w('fb-why','הסיבה:',2)}
-<div class="fbsend"><button class="sendfb" id="sendfb">שליחת המשוב לארז</button><p class="muted" id="fbstate"></p></div>`}
+<div class="fbsend"><button class="sendfb" id="sendfb">שליחת המשוב לארז</button><p class="muted" id="fbstate"></p></div>`},
+
+'w-3-6': {num:'3.6', tag:'מפגש 3', name:'המשך תרגול', title:'המשך תרגול',
+ quote:'״המורים הטובים ביותר שלכם הם האנשים שאתם מדברים איתם.״ (מילר ורולניק)',
+ html:`<p>שמונה שבועות של תרגול קצר, תרגיל אחד בכל שבוע: ארבעה שבועות לפי ארבע המשימות (דף 3.3), שלושה שבועות מהמצבים המאתגרים (דף 3.2), ובשבוע האחרון בחירת הצעד הבא (דף 3.1).</p>
+${h2('w-3-6-plan','שמונה שבועות')}
+<div class="plan">${PLAN.map((p,i) => `<div class="pl"><a href="#${p[1]}"><small>שבוע ${i+1}</small>${p[0]}</a><div class="opts" data-o="w36-${i+1}" data-l="המשך תרגול · שבוע ${i+1}"><button data-val="תרגלתי">תרגלתי</button></div></div>`).join('')}</div>
+${h2('w-3-6-mail','הזמנה שבועית במייל')}
+<p>השאירו מייל, ובכל יום ראשון ב־12:00 תגיע הזמנה לתרגיל של השבוע עם קישור אליו בחוברת. אפשר להפסיק בכל רגע בקישור שבתחתית המייל.</p>
+<div class="fbsend"><div class="w"><label for="f-w36-email">המייל שלי</label><input type="email" id="f-w36-email" data-k="w36-email" dir="ltr" autocomplete="email" inputmode="email"></div><button class="sendfb" id="sendpractice">הרשמה להזמנה השבועית</button><p class="muted" id="practicestate"></p></div>`},
 };
 
 /* ---------- storage ---------- */
@@ -573,6 +626,17 @@ function sendLetter(btn){
   .catch(() => say('השליחה לא הצליחה. בדקי חיבור לאינטרנט ונסי שוב.'))
   .finally(() => { btn.disabled = false; btn.textContent = 'שליחה למייל שלי בעוד חודש'; letterState(); });
 }
+function practiceState(){ const el = document.getElementById('practicestate'); if (!el) return; const t = get('w36-sent'); el.textContent = t ? 'נרשמת ב-' + t + '. ההזמנה הראשונה תגיע ביום ראשון הקרוב.' : 'ההזמנות נשלחות מהמייל של ארז.'; }
+function sendPractice(btn){
+ const email = (get('w36-email') || '').trim();
+ if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('צריך לכתוב כתובת מייל תקינה'); return; }
+ if (!FB_URL) { say('השליחה עוד לא מחוברת'); return; }
+ btn.disabled = true; btn.textContent = 'נרשמת...';
+ fetch(FB_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({type:'practice', email})})
+  .then(() => { put('w36-sent', new Date().toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})); say('נרשמת. ההזמנה הראשונה תגיע ביום ראשון.'); })
+  .catch(() => say('ההרשמה לא הצליחה. בדקי חיבור לאינטרנט ונסי שוב.'))
+  .finally(() => { btn.disabled = false; btn.textContent = 'הרשמה להזמנה השבועית'; practiceState(); });
+}
 function fbState(){ const el = document.getElementById('fbstate'); if (!el) return; const t = get('fb-sent'); el.textContent = t ? 'המשוב נשלח ב-' + t + '. אפשר לשלוח שוב אם שינית משהו.' : 'המשוב נשלח לארז בלי שם.'; }
 function sendFb(btn){
  const values = FB_KEYS.map(k => get(k) || '');
@@ -595,7 +659,7 @@ function home(){
  app.innerHTML = `<div class="cover">${BLOB.replace('class="blob"','class="cblob"')}<h1>חוברת הסדנה</h1><p class="sub">סדנת ראיון מוטיבציוני</p><p class="who">${FOOT.split(' · ')[0]}</p><img class="art" src="${ART.bouquet}" alt="" aria-hidden="true">${END.replace('class="end"','class="cwave-w"').replace('preserveAspectRatio="none"','class="cwave" preserveAspectRatio="none"')}</div>
 <a class="sess pre" href="#${PRE}"><div class="n">${SHEETS[PRE].name}</div><div class="d">לפני מפגש 1</div><div class="c">${SHEETS[PRE].title}${written(PRE)?' · <span class="wr">✎ כתבת כאן</span>':''}</div></a>
 ${SESSIONS.map(s => { const n = s.info.length + s.ex.length; return `<a class="sess" href="#${s.id}"><div class="n">${s.n}</div><div class="d">${s.date}</div><div class="c">${n ? `${s.info.length} דפי מידע · ${s.ex.length} תרגילים` : 'הדפים יתווספו לקראת המפגש'}</div></a>`; }).join('')}
-<div class="homechips"><a class="chip" href="#mine">✎ הכתיבה שלי</a></div>
+<div class="homechips"><a class="chip" href="#mine">✎ הכתיבה שלי</a><a class="chip" href="#w-3-6">המשך תרגול</a></div>
 <p class="muted">מה שכותבים בחוברת נשמר רק בטלפון הזה, בדפדפן שבו היא נפתחה.</p>
 <div class="foot">${FOOT}</div>`;
 }
@@ -655,6 +719,7 @@ function fill(){
  ratios();
  fbState();
  letterState();
+ practiceState();
 }
 function ratios(){
  for (const o of app.querySelectorAll('output[data-r]')) {
@@ -703,6 +768,8 @@ document.addEventListener('click', e => {
  if (e.target.closest('#drall')) { const all = [...app.querySelectorAll('.dr')], show = !all.every(x => x.classList.contains('on')); all.forEach(x => x.classList.toggle('on', show)); return; }
  const sl = e.target.closest('#sendletter');
  if (sl) { sendLetter(sl); return; }
+ const sp = e.target.closest('#sendpractice');
+ if (sp) { sendPractice(sp); return; }
  const sf = e.target.closest('#sendfb');
  if (sf) { sendFb(sf); return; }
  const l = e.target.closest('.lnk');
