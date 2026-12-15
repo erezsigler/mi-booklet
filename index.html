@@ -595,11 +595,11 @@ ${w('fb-why','הסיבה:',2)}
 'w-3-6': {num:'3.6', tag:'מפגש 3', name:'המשך תרגול', title:'המשך תרגול',
  quote:'״המורים הטובים ביותר שלכם הם האנשים שאתם מדברים איתם.״ (מילר ורולניק)',
  html:`<p>שמונה שבועות של תרגול קצר, תרגיל אחד בכל שבוע: ארבעה שבועות לפי ארבע המשימות (דף 3.3), שלושה שבועות מהמצבים המאתגרים (דף 3.2), ובשבוע האחרון בחירת הצעד הבא (דף 3.1).</p>
-${h2('w-3-6-plan','שמונה שבועות')}
-<div class="plan">${PLAN.map((p,i) => `<div class="pl"><a href="#${p[1]}"><small>שבוע ${i+1}</small>${p[0]}</a><div class="opts" data-o="w36-${i+1}" data-l="המשך תרגול · שבוע ${i+1}"><button data-val="תרגלתי">תרגלתי</button></div></div>`).join('')}</div>
 ${h2('w-3-6-mail','הזמנה שבועית במייל')}
 <p>השאירו מייל, ובכל יום ראשון ב־12:00 תגיע הזמנה לתרגיל של השבוע עם קישור אליו בחוברת. אפשר להפסיק בכל רגע בקישור שבתחתית המייל.</p>
-<div class="fbsend"><div class="w"><label for="f-w36-email">המייל שלי</label><input type="email" id="f-w36-email" data-k="w36-email" dir="ltr" autocomplete="email" inputmode="email"></div><button class="sendfb" id="sendpractice">הרשמה להזמנה השבועית</button><p class="muted" id="practicestate"></p></div>`},
+<div class="fbsend"><div class="w"><label for="f-w36-email">המייל שלי</label><input type="email" id="f-w36-email" data-k="w36-email" dir="ltr" autocomplete="email" inputmode="email"></div><button class="sendfb" id="sendpractice">הרשמה להזמנה השבועית</button><p class="muted" id="practicestate"></p></div>
+${h2('w-3-6-plan','שמונה שבועות')}
+<div class="plan">${PLAN.map((p,i) => `<div class="pl"><a href="#${p[1]}"><small>שבוע ${i+1}</small>${p[0]}</a><div class="opts" data-o="w36-${i+1}" data-l="המשך תרגול · שבוע ${i+1}"><button data-val="תרגלתי">תרגלתי</button></div></div>`).join('')}</div>`},
 't-1': {num:'', tag:'אחרי הסדנה', name:'שימור הלמידה', title:'שימור הלמידה בצוות',
  quote:'״יש דרכים רבות לעשות MI היטב.״ (ויליאם מילר וסטיבן רולניק)',
  html:`<div class="chips"><a class="chip" href="#t-1-meet">מבנה כל פגישה</a><a class="chip" href="#t-1-fb">כללי משוב</a><a class="chip" href="#t-1-plan">תוכנית התרגול</a></div>
