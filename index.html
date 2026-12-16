@@ -234,7 +234,7 @@ const SESSIONS = [
  {id:'s1', n:'מפגש 1', date:'22.12.2026', info:['d-1-1','d-1-2','d-1-3','d-1-4'], ex:['w-1-1','w-1-2','w-1-3','w-1-4']},
  {id:'s2', n:'מפגש 2', date:'29.12.2026', info:['d-2-1','d-2-2'], ex:['w-2-1','w-2-2','w-2-3','w-2-4']},
  {id:'s3', n:'מפגש 3', date:'19.1.2027', info:['d-3-1'], ex:['w-3-1','w-3-4','w-3-5']},
- {id:'s4', n:'המשך תרגול', date:'אחרי הסדנה', info:[], ex:['w-3-6','w-3-3','w-3-2','t-1']}
+ {id:'s4', n:'המשך תרגול', date:'אחרי הסדנה', info:[], ex:['w-3-6','w-3-3','w-3-2','t-1','r-1']}
 ];
 
 const SHEETS = {
@@ -604,6 +604,13 @@ ${h2('w-3-6-mail','הזמנה שבועית במייל')}
 <div class="fbsend"><div class="w"><label for="f-w36-email">המייל שלי</label><input type="email" id="f-w36-email" data-k="w36-email" dir="ltr" autocomplete="email" inputmode="email"></div><button class="sendfb" id="sendpractice">הרשמה להזמנה השבועית</button><p class="muted" id="practicestate"></p></div>
 ${h2('w-3-6-plan','שמונה שבועות')}
 <div class="plan">${PLAN.map((p,i) => `<div class="pl"><a href="#${p[1]}"><small>שבוע ${i+1}</small>${p[0]}</a><div class="opts" data-o="w36-${i+1}" data-l="המשך תרגול · שבוע ${i+1}"><button data-val="תרגלתי">תרגלתי</button></div></div>`).join('')}</div>`},
+'r-1': {num:'', tag:'אחרי הסדנה', name:'להמשך למידה', title:'להמשך למידה',
+ html:`<p>שני ספרים ומאמר אחד בעברית, להעמקה אחרי הסדנה.</p>
+${h2('r-1-books','ספרים')}
+<p><b>הגישה המוטיבציונית בעבודה עם מתבגרים ומבוגרים צעירים</b><br>סילבי נאר-קינג ומריאן סוארז. עריכה מדעית: ד״ר לב רן. תל אביב: הוצאת אח, 2015.<br>יישום הגישה בעבודה עם בני נוער וצעירים.</p>
+<p><b>עוזרים לאנשים להשתנות: הגישה המוטיבציונית</b><br>ויליאם מילר וסטיבן רולניק. עריכה מדעית: ד״ר לב רן. תל אביב: הוצאת אח, 2018.<br>הספר של מפתחי הגישה. התרגום מבוסס על מהדורה קודמת, ולכן חלק מהמונחים בו שונים מאלה שבסדנה: למשל ״תהליכים״ במקום ״משימות״.</p>
+${h2('r-1-article','מאמר')}
+<p><b>הריאיון המוטיבציוני: עקרונות, מחקר ויישום</b><br>אלווין (יצחק) לנדר וורד סלונים-נבו. <i>מפגש לעבודה חינוכית-סוציאלית</i>, 38, 2013, עמ׳ 95–119.<br><a href="https://kitvei-et.efshar.org.il/wp-content/uploads/%D7%9E%D7%A4%D7%92%D7%A938-%D7%94%D7%A8%D7%99%D7%90%D7%99%D7%95%D7%9F-%D7%9E%D7%95%D7%98%D7%99%D7%91%D7%A6%D7%99%D7%95%D7%A0%D7%99-%D7%9C%D7%A0%D7%93%D7%A8-%D7%95%D7%A1%D7%9C%D7%95%D7%A0%D7%99%D7%9D-05.pdf" target="_blank" rel="noopener">קריאת המאמר (PDF)</a></p>`},
 't-1': {num:'', tag:'המשך תרגול', name:'שימור הלמידה', title:'שימור הלמידה בצוות',
  quote:'״יש דרכים רבות לעשות MI היטב.״ (ויליאם מילר וסטיבן רולניק)',
  html:`<div class="chips"><a class="chip" href="#t-1-meet">מבנה כל פגישה</a><a class="chip" href="#t-1-fb">כללי משוב</a><a class="chip" href="#t-1-plan">תוכנית התרגול</a></div>
@@ -637,7 +644,7 @@ const put = (k,v) => { try { localStorage.setItem(PFX+k,v); return true; } catch
 
 /* ---------- views ---------- */
 const app = document.getElementById('app'), bar = document.getElementById('bar'), toast = document.getElementById('toast');
-const kindOf = id => id.startsWith('w-') ? 'דף עבודה' : id.startsWith('t-') ? 'דף תרגול לצוות' : 'דף חלוקה';
+const kindOf = id => id.startsWith('w-') ? 'דף עבודה' : id.startsWith('t-') ? 'דף תרגול לצוות' : id.startsWith('r-') ? 'המלצות קריאה' : 'דף חלוקה';
 const sessOf = id => SESSIONS.find(s => s.info.includes(id) || s.ex.includes(id));
 const PRE = 'w-0-1'; // דף ההכנה המוקדמת: בתפריט הראשי, לפני המפגשים
 const KEYS = {}, LABELS = {};
