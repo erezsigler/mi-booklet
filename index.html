@@ -221,7 +221,7 @@ const notes = k => `<div class="notes">${w(k+'-notes','ההערות שלי',4)}<
 const liveTally = (x, ex) => `<div class="tlog" data-log="${x}"></div><div class="tr"><div class="h"><span>סבב <output data-rn="${x}">1</output></span><span>יחס: <output data-r="${x}-c">–</output></span></div>
 <div class="cnt"><span class="l">שיקופים</span><button class="cb" data-c="${x}-c-r" data-d="-1" aria-label="פחות שיקופים">−</button><output data-v="${x}-c-r">0</output><button class="cb" data-c="${x}-c-r" data-d="1" aria-label="עוד שיקוף">+</button></div>
 <div class="cnt"><span class="l">שאלות</span><button class="cb" data-c="${x}-c-q" data-d="-1" aria-label="פחות שאלות">−</button><output data-v="${x}-c-q">0</output><button class="cb" data-c="${x}-c-q" data-d="1" aria-label="עוד שאלה">+</button></div>
-${w(x+'-c-best','שיקוף/שאלה טובים במיוחד',2)}<button class="sendfb" data-end="${x}" data-ex="${ex}">סיום הסבב ושליחה</button><p class="muted" style="text-align:center">התוצאות נשלחות לארז עם שם הקבוצה, והטבלה מתאפסת לסבב הבא.</p></div>`;
+${w(x+'-c-best','שיקוף/שאלה טובים במיוחד',2)}${w(x+'-group','שם הקבוצה',1)}<button class="sendfb" data-end="${x}" data-ex="${ex}">סיום הסבב ושליחה</button><p class="muted" style="text-align:center">התוצאות נשלחות לארז עם שם הקבוצה, והטבלה מתאפסת לסבב הבא.</p></div>`;
 
 const sendBtn = (x, label, note) => `<div class="tlog" data-glog="${x}"></div><button class="sendfb" data-send="${x}">${label}</button><p class="muted" style="text-align:center">${note}</p>`;
 const ct = (n,en,kw,ex) => `<div class="ctr"><div class="ctn"><b>${n}</b><span class="en">${en}</span></div><div><div class="kw">${kw}</div><div class="say">${ex}</div></div></div>`;
@@ -330,7 +330,6 @@ ${h2('w-1-1-t2','תרגיל 2: ניסוח שיקופים')}
 <div class="box"><b>אם נוסחה שאלה, הדוברת לא עונה ומחכה לשיקוף.</b></div>
 ${h2('w-1-1-t3','תרגיל 3: שיקוף מתמשך')}
 <p>בכל סבב אחת דוברת, אחת מראיינת ואחת צופה. השתדלו שלכולן יצא לתרגל את כל התפקידים.</p>
-${w('t13-group','שם הקבוצה',1)}
 <ul><li><b>הדוברת</b> בוחרת נושא לשיחה: אישי, מקצועי או כללי, במידה המתאימה ונוחה לה, המאפשר להפיק תוכן בצורה חופשית וזורמת.</li>
 <li><b>המראיינת</b> משתדלת להתקדם בעיקר על ידי שיקופים, אך זורמת עם השיחה בטבעיות ויכולה להשתמש בשאלות פתוחות.</li>
 <li><b>הצופה</b> מונה בטבלה למטה את מספר השיקופים והשאלות.</li>
