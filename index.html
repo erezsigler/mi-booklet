@@ -101,6 +101,7 @@ textarea{min-height:88px;resize:vertical}
 .tr .h{display:flex;justify-content:space-between;font-weight:800;color:var(--ol);margin-bottom:6px}
 .cnt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
 .cnt span.l{flex:1;font-weight:700}
+.tlog p{margin:0 0 6px;padding:6px 12px;border-radius:12px;background:var(--pebox);font-size:15px}
 .cb{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--peline);background:var(--pebox);font-size:22px;font-weight:700;cursor:pointer;color:var(--old)}
 .cnt output{width:34px;text-align:center;font-size:20px;font-weight:800;color:var(--old)}
 .flow{background:var(--card);border:1.5px solid var(--peline);border-radius:22px;padding:16px 10px;margin:14px 0;text-align:center}
@@ -215,10 +216,10 @@ const LINK = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linec
 const h2 = (id, t) => `<h2 id="${id}"><span>${t}</span><button class="lnk" data-h="${id}" aria-label="העתקת קישור לחלק הזה">${LINK}</button></h2>`;
 const w = (k, label, rows) => `<div class="w"><label for="f-${k}">${label}</label>${rows===1?`<input type="text" id="f-${k}" data-k="${k}">`:`<textarea id="f-${k}" data-k="${k}" rows="${rows||3}"></textarea>`}<div class="saved" data-s="${k}"></div></div>`;
 const notes = k => `<div class="notes">${w(k+'-notes','ההערות שלי',4)}</div>`;
-const tallyRound = n => `<div class="tr"><div class="h"><span>סבב ${n}</span><span>יחס: <output data-r="t13-${n}">–</output></span></div>
-<div class="cnt"><span class="l">שיקופים</span><button class="cb" data-c="t13-${n}-r" data-d="-1" aria-label="פחות שיקופים">−</button><output data-v="t13-${n}-r">0</output><button class="cb" data-c="t13-${n}-r" data-d="1" aria-label="עוד שיקוף">+</button></div>
-<div class="cnt"><span class="l">שאלות</span><button class="cb" data-c="t13-${n}-q" data-d="-1" aria-label="פחות שאלות">−</button><output data-v="t13-${n}-q">0</output><button class="cb" data-c="t13-${n}-q" data-d="1" aria-label="עוד שאלה">+</button></div>
-${w('t13-'+n+'-best','שיקוף/שאלה טובים במיוחד',2)}</div>`;
+const liveTally = (x, ex) => `<div class="tlog" data-log="${x}"></div><div class="tr"><div class="h"><span>סבב <output data-rn="${x}">1</output></span><span>יחס: <output data-r="${x}-c">–</output></span></div>
+<div class="cnt"><span class="l">שיקופים</span><button class="cb" data-c="${x}-c-r" data-d="-1" aria-label="פחות שיקופים">−</button><output data-v="${x}-c-r">0</output><button class="cb" data-c="${x}-c-r" data-d="1" aria-label="עוד שיקוף">+</button></div>
+<div class="cnt"><span class="l">שאלות</span><button class="cb" data-c="${x}-c-q" data-d="-1" aria-label="פחות שאלות">−</button><output data-v="${x}-c-q">0</output><button class="cb" data-c="${x}-c-q" data-d="1" aria-label="עוד שאלה">+</button></div>
+${w(x+'-c-best','שיקוף/שאלה טובים במיוחד',2)}<button class="sendfb" data-end="${x}" data-ex="${ex}">סיום הסבב ושליחה</button><p class="muted" style="text-align:center">התוצאות נשלחות לארז עם שם הקבוצה, והטבלה מתאפסת לסבב הבא.</p></div>`;
 
 const ct = (n,en,kw,ex) => `<div class="ctr"><div class="ctn"><b>${n}</b><span class="en">${en}</span></div><div><div class="kw">${kw}</div><div class="say">${ex}</div></div></div>`;
 const bingo = (id,cells) => `<div class="bingo" data-board="${id}">${cells.map((c,i) => `<div class="bc" data-b="bingo-${id}-${i}"><button class="bt" type="button"><b>${c[0]}</b>${c[1]?`<span class="en">${c[1]}</span>`:''}</button><textarea data-k="bingo-${id}-${i}-t" rows="3" placeholder="המשפט ששמעתי" aria-label="המשפט ששמעתי: ${c[0]}"></textarea></div>`).join('')}</div>`;
@@ -326,13 +327,14 @@ ${h2('w-1-1-t2','תרגיל 2: ניסוח שיקופים')}
 <div class="box"><b>אם נוסחה שאלה, הדוברת לא עונה ומחכה לשיקוף.</b></div>
 ${h2('w-1-1-t3','תרגיל 3: שיקוף מתמשך')}
 <p>בכל סבב אחת דוברת, אחת מראיינת ואחת צופה. השתדלו שלכולן יצא לתרגל את כל התפקידים.</p>
+${w('t13-group','שם הקבוצה',1)}
 <ul><li><b>הדוברת</b> בוחרת נושא לשיחה: אישי, מקצועי או כללי, במידה המתאימה ונוחה לה, המאפשר להפיק תוכן בצורה חופשית וזורמת.</li>
 <li><b>המראיינת</b> משתדלת להתקדם בעיקר על ידי שיקופים, אך זורמת עם השיחה בטבעיות ויכולה להשתמש בשאלות פתוחות.</li>
 <li><b>הצופה</b> מונה בטבלה למטה את מספר השיקופים והשאלות.</li>
 <li>בסוף הסבב, סיכום קצר: מה הספירה והיחס, שאלה שעבדה טוב במיוחד, ושיקוף שעבד טוב במיוחד, ואיך זה נראה מהצד.</li></ul>
 <p><b>הצעות לשיחה</b></p>
 <ul><li>קבוצת הכדורגל האהובה עליי</li><li>מוצר הטיפוח האישי שתמיד יהיה איתי</li><li>החבר/ה שאני תמיד אזכור, אפילו שלא דיברנו שנים</li><li>משהו שהשתניתי בו לאורך השנים</li><li>מה אני מקווה לעשות בעשר השנים הקרובות</li><li>איך הגעתי לעבודה שלי</li><li>חוויה שלי שקשה לאחרים להבין</li><li>הלקוח שקשה לי לעבוד איתו</li></ul>
-<div class="tally">${tallyRound(1)}${tallyRound(2)}${tallyRound(3)}</div>
+<div class="tally">${liveTally('t13','1.1 שיקוף מתמשך')}</div>
 <div class="box"><p><b>עיבוד</b></p><p>מה הרגשתן כדוברות, מה הקשבתן כמראיינות, ומה ההבדל ששמתן לב אליו בין שאלה לשיקוף? הספירות של הצופות ישמשו באיסוף.</p></div>`},
 
 'd-1-4': {num:'1.4', tag:'מפגש 1', name:'הקשבה רפלקטיבית', title:'הקשבה רפלקטיבית',
@@ -770,9 +772,32 @@ function fill(){
  for (const g of app.querySelectorAll('.opts')) { const v = get(g.dataset.o); for (const b of g.querySelectorAll('button')) b.classList.toggle('on', b.dataset.val === v); }
  for (const b of app.querySelectorAll('.bc')) b.classList.toggle('on', get(b.dataset.b) === '1');
  ratios();
+ tallyLogs();
  fbState();
  letterState();
  practiceState();
+}
+function tallyLogs(){
+ for (const el of app.querySelectorAll('[data-log]')) {
+  const x = el.dataset.log, log = JSON.parse(get(x+'-log') || '[]');
+  el.innerHTML = log.map(t => `<p><b>סבב ${t.n}</b> · שיקופים ${t.r} · שאלות ${t.q} · יחס ${t.ratio}</p>`).join('');
+  const rn = app.querySelector(`output[data-rn="${x}"]`); if (rn) rn.textContent = log.length + 1;
+ }
+}
+function endRound(btn){
+ const x = btn.dataset.end, group = (get(x+'-group') || '').trim();
+ if (!group) { say('כתבו קודם את שם הקבוצה'); const g = document.getElementById('f-'+x+'-group'); if (g) g.focus(); return; }
+ const r = +(get(x+'-c-r')||0), q = +(get(x+'-c-q')||0), best = (get(x+'-c-best')||'').trim();
+ if (!r && !q) { say('עוד לא נספרו שיקופים או שאלות בסבב הזה'); return; }
+ const log = JSON.parse(get(x+'-log') || '[]');
+ const t = {n: log.length + 1, r, q, ratio: r ? (q/r).toFixed(2).replace(/\.?0+$/,'') : '–', best};
+ log.push(t); put(x+'-log', JSON.stringify(log));
+ for (const k of ['-c-r','-c-q','-c-best']) put(x+k, '');
+ const sv = app.querySelector(`[data-s="${x}-c-best"]`); if (sv) sv.textContent = '';
+ fill();
+ if (FB_URL) fetch(FB_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({type:'tally', ex: btn.dataset.ex, group, round: t.n, r, q, ratio: t.ratio, best})})
+  .then(() => say('סבב ' + t.n + ' נשמר ונשלח לארז'))
+  .catch(() => say('סבב ' + t.n + ' נשמר בטלפון, אבל השליחה לא הצליחה'));
 }
 function ratios(){
  for (const o of app.querySelectorAll('output[data-r]')) {
@@ -823,6 +848,8 @@ document.addEventListener('click', e => {
  if (sl) { sendLetter(sl); return; }
  const sp = e.target.closest('#sendpractice');
  if (sp) { sendPractice(sp); return; }
+ const er = e.target.closest('[data-end]');
+ if (er) { endRound(er); return; }
  const sf = e.target.closest('#sendfb');
  if (sf) { sendFb(sf); return; }
  const l = e.target.closest('.lnk');
