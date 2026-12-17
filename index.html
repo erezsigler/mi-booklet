@@ -469,7 +469,7 @@ ${bingo('b',[['צעדים','Taking steps'],['צורך','Need'],['רצון','Desi
 <p><b>שפת שינוי מכינה (Preparatory):</b> תופפו על השולחן.<br><b>שפת שינוי מגייסת (Mobilizing):</b> מחאו כף.<br><b>כל השאר:</b> שתקו.</p></div>
 ${h2('w-2-2-items','ההיגדים')}
 <p class="muted">לחצו על היגד כדי לראות את סוג ההיגד.</p>
-<ol class="drum">${DRUM.map((d,i) => `<li><button class="dr" data-dr="${i}"><span>${d[0]}</span><em>${d[1]}</em></button></li>`).join('')}</ol>
+<ol class="drum">${DRUM.map((d,i) => `<li><button class="dr" data-dr="${i}"><span>${d[0]}</span><em>${d[1]}${/^(רצון|יכולת|סיבות|צורך)/.test(d[1]) ? ' · מכינה' : /^(מחויבות|הפעלה|צעדים)/.test(d[1]) ? ' · מגייסת' : ''}</em></button></li>`).join('')}</ol>
 <button class="ib" id="drall">הצגת כל הסוגים</button>`},
 
 'w-2-3': {num:'2.3', tag:'מפגש 2', name:'לחתור, להקשיב וקדימה', title:'לחתור, להקשיב וקדימה',
