@@ -844,11 +844,19 @@ function ratios(){
 }
 
 let cur = null;
+let lastVisit = null;
+function logVisit(p){ // ספירת פתיחות דפים לגיליון (לשונית ״כניסות״), רק בחוברת הציבורית, בלי פרטים מזהים
+ if (p === lastVisit || !FB_URL || !/github\.io$/.test(location.hostname)) return;
+ lastVisit = p;
+ const name = SHEETS[p] ? (SHEETS[p].num ? SHEETS[p].num+' ' : '')+SHEETS[p].name : (SESSIONS.find(x => x.id === p) || {}).n || (p === 'mine' ? 'הכתיבה שלי' : 'עמוד ראשי');
+ try { fetch(FB_URL, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({type:'visit', page:p, name})}).catch(() => {}); } catch(e) {}
+}
 function route(){
  toast.classList.remove('on');
  const h = location.hash.slice(1);
  const s = SESSIONS.find(x => x.id === h);
  const sid = Object.keys(SHEETS).filter(k => h === k || h.startsWith(k+'-')).sort((a,b) => b.length-a.length)[0];
+ logVisit(sid || (s && s.id) || (h === 'mine' ? 'mine' : 'home'));
  if (sid) {
   if (cur !== sid) { sheet(sid); cur = sid; }
   const t = h !== sid && document.getElementById(h);
