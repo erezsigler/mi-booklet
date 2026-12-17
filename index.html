@@ -221,6 +221,7 @@ const liveTally = (x, ex) => `<div class="tlog" data-log="${x}"></div><div class
 <div class="cnt"><span class="l">שאלות</span><button class="cb" data-c="${x}-c-q" data-d="-1" aria-label="פחות שאלות">−</button><output data-v="${x}-c-q">0</output><button class="cb" data-c="${x}-c-q" data-d="1" aria-label="עוד שאלה">+</button></div>
 ${w(x+'-c-best','שיקוף/שאלה טובים במיוחד',2)}<button class="sendfb" data-end="${x}" data-ex="${ex}">סיום הסבב ושליחה</button><p class="muted" style="text-align:center">התוצאות נשלחות לארז עם שם הקבוצה, והטבלה מתאפסת לסבב הבא.</p></div>`;
 
+const sendBtn = (x, label, note) => `<div class="tlog" data-glog="${x}"></div><button class="sendfb" data-send="${x}">${label}</button><p class="muted" style="text-align:center">${note}</p>`;
 const ct = (n,en,kw,ex) => `<div class="ctr"><div class="ctn"><b>${n}</b><span class="en">${en}</span></div><div><div class="kw">${kw}</div><div class="say">${ex}</div></div></div>`;
 const bingo = (id,cells) => `<div class="bingo" data-board="${id}">${cells.map((c,i) => `<div class="bc" data-b="bingo-${id}-${i}"><button class="bt" type="button"><b>${c[0]}</b>${c[1]?`<span class="en">${c[1]}</span>`:''}</button><textarea data-k="bingo-${id}-${i}-t" rows="3" placeholder="המשפט ששמעתי" aria-label="המשפט ששמעתי: ${c[0]}"></textarea></div>`).join('')}</div>`;
 const DRUM = [['״אני שותה כמו כולם, זה לא באמת בעיה.״','שימור'],['״הייתי רוצה להתעורר בבוקר בלי כאב ראש.״','רצון'],['״פעם הייתי עובר שבוע שלם בלי לשתות.״','תיאור עבר'],['״אם אין בירה בבית, אני יכול לוותר.״','יכולת'],['״אין סיכוי שאני מוותר על הבירה עם החבר׳ה בשישי.״','שימור'],['״אם אמשיך ככה, אאבד את העבודה.״','סיבות'],['״מהשבוע אני לא קונה אלכוהול הביתה.״','מחויבות'],['״אשתי פשוט מגזימה.״','שימור'],['״אני חייב לעשות עם זה משהו.״','צורך'],['״הרופא אומר שאני חייב להפסיק.״','מה שאחרים רוצים'],['״אני מוכן לנסות שבוע בלי לשתות.״','הפעלה'],['״בבוקר אחרי ערב בלי לשתות אני מרגיש אחרת.״','סיבות (אזור אפור)'],['״השבוע לא שתיתי שלושה ערבים.״','צעדים'],['״מה זה משנה, גם ככה הכבד שלי כבר הרוס.״','שימור'],['״אולי אנסה לשתות רק בסופי שבוע.״','הפעלה'],['״כמה בכלל נחשב יותר מדי?״','שאלה'],['״חשוב לי שהילדים לא יראו אותי שיכור.״','סיבות'],['״אני לא מסוגל לעבור ערב בלי כוס.״','שימור'],['״הייתי רוצה להיות נוכח יותר בבית.״','רצון'],['״כבר דיברתי עם אשתי שלא תקנה יין.״','צעדים']];
@@ -474,11 +475,13 @@ ${h2('w-2-2-items','ההיגדים')}
  html:`<p>קבוצה של 5, שני סבבים. התחלקו למספרים 1 עד 5 ושבו במעגל לפי הסדר.</p>
 <div class="scroll"><table class="tb"><thead><tr><th>סבב</th><th>דוברת</th><th>מראיינת</th><th>כותבות</th><th>מסכמת</th></tr></thead>
 <tbody><tr><td>סבב 1</td><td>1</td><td>2</td><td>3, 4</td><td>5</td></tr><tr><td>סבב 2</td><td>4</td><td>5</td><td>1, 2</td><td>3</td></tr></tbody></table></div>
+${w('w23-group','שם הקבוצה',1)}
 <p>הדוברת מביאה שינוי אמיתי שהיא שוקלת ועוד לא החליטה עליו, משהו שהיא מרגישה לגביו אמביוולנטיות. שינוי קטן מספיק.</p>
 ${h2('w-2-3-s1','שלב 1: חתירה עם המשוטים (OARS)')}
 <p>המראיינת שואלת את השאלות, אחת אחרי השנייה, ומשקפת את מה ששמעה, בלי עצות ובלי שכנוע. הכותבות רושמות מילה במילה כל היגד שינוי ששמעו.</p>
 <ol class="steps"><li class="say">״למה היית רוצה לעשות את השינוי הזה?״</li><li class="say">״אם היית מחליטה לעשות את השינוי, איך היית יכולה לעשות את זה כדי להצליח?״</li><li class="say">״מהן שלוש הסיבות הכי טובות עבורך לעשות את זה?״</li><li class="say">״בסולם של 0 עד 10, כש־0 זה ׳בכלל לא חשוב׳ ו־10 זה ׳חשוב ביותר׳, כמה חשוב לך לעשות את השינוי הזה?״ ואחרי התשובה, למשל x: ״ולמה אמרת x ולא מספר נמוך יותר?״</li></ol>
 ${w('w23-heard','ההיגדים ששמעתי (לכותבות)',5)}
+${sendBtn('w23','שליחת ההיגדים לארז','ההיגדים נשלחים לארז עם שם הקבוצה ונשארים כאן לשלב 2.')}
 ${h2('w-2-3-s2','שלב 2: להקשיב ולהגיב מהאוזניים (EARS)')}
 <p>הדוברת מקבלת את הרשימות שכתבו הכותבות. היא פונה למשתתפת שלידה ואומרת לה היגד אחד מהרשימה. המשתתפת מגיבה בתגובה אחת, והדוברת עונה לה בטבעיות, במשפט אחד. אחר כך הדוברת פונה לבאה במעגל עם היגד אחר, עד שכל הקבוצה הגיבה פעם אחת לפחות. הגיבו התגובות התואמות לשפת שינוי:</p>
 <div class="box"><ul><li><b>הרחבה:</b> שאלה שמבקשת עוד פרטים או דוגמה. ״באיזה אופן?״, ״מתי זה קרה לאחרונה?״</li><li><b>חיזוק:</b> הערכה, הסכמה או עידוד. ״את מכירה טוב מה עובד בשבילך.״</li><li><b>שיקוף:</b> רצוי שיקוף מורכב, שמוסיף משמעות. ״את עושה זאת בשבילך עצמך, אך גם בשביל המשפחה שלך...״.</li></ul></div>
@@ -537,6 +540,7 @@ ${w('d32-what','מה אעשה:',2)}${w('d32-when','מתי:',1)}${w('d32-who','ע
 'w-3-1': {num:'3.1', tag:'מפגש 3', name:'תרגול בשלשות', title:'תרגול בשלשות',
  quote:'״מטרה בלי תוכנית היא רק משאלה.״ (אנטואן דה סנט־אכזופרי)',
  html:`<div class="chips"><a class="chip" href="#w-3-1-pri">סדרי עדיפויות לשלושה חודשים</a><a class="chip" href="#w-3-1-plan">על סף התכנון</a></div>
+${w('w31-group','שם הקבוצה',1)}
 ${h2('w-3-1-pri','סדרי עדיפויות לשלושה חודשים')}
 <p>תפקידים: דוברת, מראיינת, צופות. סבב ואחריו עיבוד.</p>
 <h3>הנחיות</h3>
@@ -546,6 +550,7 @@ ${h2('w-3-1-pri','סדרי עדיפויות לשלושה חודשים')}
 <h3>הצופה</h3>
 <p>מסמנת קו על כל תגובה של המראיינת ורושמת דוגמה טובה לכל סוג. במשוב היא מקריאה מה רשמה, אחרי שהדוברת אומרת מה עזר לה.</p>
 <div class="tally">${['שאלות פתוחות','חיזוקים','שיקופים','סיכומים'].map((t,i) => `<div class="tr">${cnt('w31-'+i, t)}${w('w31-'+i+'-ex','דוגמה טובה',1)}</div>`).join('')}</div>
+${sendBtn('w31','סיום הסבב ושליחה','הספירה והדוגמאות נשלחות לארז עם שם הקבוצה, והטבלה מתאפסת לסבב הבא.')}
 ${h2('w-3-1-plan','על סף התכנון')}
 <p>תפקידים: דוברת, מראיינת, צופה. סבב ואחריו עיבוד.</p>
 <h3>הנחיות</h3>
@@ -553,6 +558,7 @@ ${h2('w-3-1-plan','על סף התכנון')}
 <p><b>המראיינת</b> משתמשת במיומנויות הבסיסיות של הראיון המוטיבציוני על מנת ללוות ולשרת את תהליך התיכנון ולסייע בייצור תוכנית.</p>
 <p><b>הצופה</b> מאזינה ורושמת שפת שינוי מגייסת, מילה במילה.</p>
 <div class="tally">${[['מחויבות','אעשה, מתכוונת, מתכננת'],['הפעלה','מוכנה, שוקלת, אנסה, אולי'],['צעדים','כבר עשיתי משהו בכיוון']].map((t,i) => `<div class="tr"><div class="h"><span>${t[0]}</span></div><p class="muted" style="margin:0 0 4px">מה שומעים: ${t[1]}</p>${w('w31p-'+i,'מה נאמר',2)}</div>`).join('')}</div>
+${sendBtn('w31p','סיום הסבב ושליחה','מה שנרשם נשלח לארז עם שם הקבוצה, והשדות מתאפסים לסבב הבא.')}
 <p><b>הדוברת</b> יכולה ללוות באופן חופשי לפי שיקול דעתה, או להשתמש במבנה הזה:</p>
 <ol class="steps"><li><b>סיכום ושאלת מפתח:</b> אוספים את תיאור שהדוברת נתנה לסיכום, ושואלים ״אז מה את חושבת שתעשי?״ או ״מה יכול להיות צעד הבא?״.</li><li><b>רשימת אפשרויות:</b> הדוברת שואלת: ״מה כבר שקלת או ניסית?״. רושמים את הרעיונות, המראיינת יכולה גם להציע, וממשיכה לראיין ברוח הגישה בנוגע לרעיונות שעלו.</li><li><b>בחירת צעד ראשון:</b> ״איזה מאלה נשמע מקום טוב להתחיל?״ ממשיכים בשאלות קונקרטיות: מה תעשי, מתי, ומה צריך להכין, מה יכול להפריע.</li><li><b>חיזוק המסוגלות:</b> ״כמה את בטוחה, מ־0 עד 10, שתצליחי? למה X לא מספר נמוך יותר?״.</li><li>סיכום מסיים.</li></ol>`},
 
@@ -773,9 +779,40 @@ function fill(){
  for (const b of app.querySelectorAll('.bc')) b.classList.toggle('on', get(b.dataset.b) === '1');
  ratios();
  tallyLogs();
+ groupLogs();
  fbState();
  letterState();
  practiceState();
+}
+const ROUNDS = {
+ w23: {group:'w23-group', ex:'2.3 היגדי שינוי', text:[['w23-heard','היגדים']], keep:true},
+ w31: {group:'w31-group', ex:'3.1 סדרי עדיפויות', cnt:[['w31-0','שאלות פתוחות'],['w31-1','חיזוקים'],['w31-2','שיקופים'],['w31-3','סיכומים']], r:'w31-2', q:'w31-0'},
+ w31p: {group:'w31-group', ex:'3.1 על סף התכנון', text:[['w31p-0','מחויבות'],['w31p-1','הפעלה'],['w31p-2','צעדים']]}
+};
+function groupLogs(){
+ for (const el of app.querySelectorAll('[data-glog]')) {
+  const log = JSON.parse(get(el.dataset.glog+'-glog') || '[]');
+  el.innerHTML = log.map(t => `<p><b>סבב ${t.n} נשלח</b>${t.sum ? ' · ' + t.sum : ''}</p>`).join('');
+ }
+}
+function sendRound(btn){
+ const x = btn.dataset.send, c = ROUNDS[x], group = (get(c.group) || '').trim();
+ if (!group) { say('כתבו קודם את שם הקבוצה'); const g = document.getElementById('f-'+c.group); if (g) { g.scrollIntoView({block:'center'}); g.focus(); } return; }
+ const lines = [], keys = [];
+ for (const [k,l] of (c.cnt||[])) { const n = +(get(k)||0), ex = (get(k+'-ex')||'').trim(); lines.push(l + ': ' + n + (ex ? ' (' + ex + ')' : '')); keys.push(k, k+'-ex'); }
+ for (const [k,l] of (c.text||[])) { const v = (get(k)||'').trim(); if (v) lines.push(l + ': ' + v); keys.push(k); }
+ const filled = (c.cnt||[]).some(([k]) => +(get(k)||0)) || (c.text||[]).some(([k]) => (get(k)||'').trim());
+ if (!filled) { say('עוד אין מה לשלוח בסבב הזה'); return; }
+ const r = c.r ? +(get(c.r)||0) : '', q = c.q ? +(get(c.q)||0) : '';
+ const ratio = c.r ? (r ? (q/r).toFixed(2).replace(/\.?0+$/,'') : '–') : '';
+ const log = JSON.parse(get(x+'-glog') || '[]'), n = log.length + 1;
+ log.push({n, sum: c.cnt ? c.cnt.map(([k,l]) => l + ' ' + (+(get(k)||0))).join(' · ') : ''}); put(x+'-glog', JSON.stringify(log));
+ const detail = lines.join('\n');
+ if (!c.keep) { for (const k of keys) { put(k, ''); const sv = app.querySelector(`[data-s="${k}"]`); if (sv) sv.textContent = ''; } }
+ fill();
+ if (FB_URL) fetch(FB_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({type:'tally', ex: c.ex, group, round: n, r, q, ratio, best:'', detail})})
+  .then(() => say('סבב ' + n + ' נשלח לארז'))
+  .catch(() => say('השליחה לא הצליחה. בדקי חיבור לאינטרנט ונסי שוב.'));
 }
 function tallyLogs(){
  for (const el of app.querySelectorAll('[data-log]')) {
@@ -848,6 +885,8 @@ document.addEventListener('click', e => {
  if (sl) { sendLetter(sl); return; }
  const sp = e.target.closest('#sendpractice');
  if (sp) { sendPractice(sp); return; }
+ const sr = e.target.closest('[data-send]');
+ if (sr) { sendRound(sr); return; }
  const er = e.target.closest('[data-end]');
  if (er) { endRound(er); return; }
  const sf = e.target.closest('#sendfb');
