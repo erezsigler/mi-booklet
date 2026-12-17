@@ -612,9 +612,7 @@ ${w('fb-why','הסיבה:',2)}
 'w-3-6': {num:'', tag:'המשך תרגול', name:'המשך תרגול', title:'המשך תרגול',
  quote:'״המורים הטובים ביותר שלכם הם האנשים שאתם מדברים איתם.״ (מילר ורולניק)',
  html:`<p>שמונה שבועות של תרגול קצר, תרגיל אחד בכל שבוע: ארבעה שבועות לפי ארבע המשימות (תרגול שבועי), שלושה שבועות מהמצבים המאתגרים, ובשבוע האחרון בחירת הצעד הבא (דף 3.1).</p>
-${h2('w-3-6-mail','הזמנה שבועית במייל')}
-<p>השאירו מייל, ובכל יום ראשון ב־12:00 תגיע הזמנה לתרגיל של השבוע עם קישור אליו בחוברת. אפשר להפסיק בכל רגע בקישור שבתחתית המייל.</p>
-<div class="fbsend"><div class="w"><label for="f-w36-email">המייל שלי</label><input type="email" id="f-w36-email" data-k="w36-email" dir="ltr" autocomplete="email" inputmode="email"></div><button class="sendfb" id="sendpractice">הרשמה להזמנה השבועית</button><p class="muted" id="practicestate"></p></div>
+<p>ההרשמה להזמנה השבועית במייל נמצאת <a href="#s4">בראש עמוד המשך תרגול</a>.</p>
 ${h2('w-3-6-plan','שמונה שבועות')}
 <div class="plan">${PLAN.map((p,i) => `<div class="pl"><a href="#${p[1]}"><small>שבוע ${i+1}</small>${p[0]}</a><div class="opts" data-o="w36-${i+1}" data-l="המשך תרגול · שבוע ${i+1}"><button data-val="תרגלתי">תרגלתי</button></div></div>`).join('')}</div>`},
 'r-1': {num:'', tag:'אחרי הסדנה', name:'להמשך למידה', title:'להמשך למידה',
@@ -686,7 +684,7 @@ function sendLetter(btn){
 }
 function practiceState(){ const el = document.getElementById('practicestate'); if (!el) return; const t = get('w36-sent'); el.textContent = t ? 'נרשמת ב-' + t + '. ההזמנה הראשונה תגיע ביום ראשון הקרוב.' : 'ההזמנות נשלחות מהמייל של ארז.'; }
 function sendPractice(btn){
- const email = (get('w36-email') || '').trim();
+ const email = (get('w36-email') || (document.getElementById('f-w36-email') || {}).value || '').trim();
  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('צריך לכתוב כתובת מייל תקינה'); return; }
  if (!FB_URL) { say('השליחה עוד לא מחוברת'); return; }
  btn.disabled = true; btn.textContent = 'נרשמת...';
@@ -723,14 +721,17 @@ ${SESSIONS.filter(s => s.id === 's4').map(s => { const n = s.info.length + s.ex.
 <div class="foot">${FOOT}</div>`;
 }
 
+const MAIL36 = `<div class="box mailbox"><p><b>הזמנה שבועית במייל</b></p><p>השאירו מייל, ובכל יום ראשון ב־12:00 תגיע הזמנה לתרגיל של השבוע עם קישור אליו בחוברת. אפשר להפסיק בכל רגע בקישור שבתחתית המייל.</p><div class="fbsend"><div class="w"><label for="f-w36-email">המייל שלי</label><input type="email" id="f-w36-email" data-k="w36-email" dir="ltr" autocomplete="email" inputmode="email"></div><button class="sendfb" id="sendpractice">הרשמה להזמנה השבועית</button><p class="muted" id="practicestate"></p></div></div>`;
 function session(s){
  bar.innerHTML = `<a class="ib" href="#">‹ ראשי</a><span class="t">${s.n}</span>`;
  const empty = `<div class="empty">הדפים של ${s.n} יתווספו לקראת המפגש.</div>`;
  app.innerHTML = `${BLOB}<div class="hdr"><span>סדנת ראיון מוטיבציוני</span><span class="tag">${s.n} · ${s.date}</span></div>
 <h1>${s.n}</h1>
+${s.id === 's4' ? MAIL36 : ''}
 ${s.info.length + s.ex.length ? `${s.info.length ? `<div class="grp">דפי מידע</div>${s.info.map(id => rowHtml(id)).join('')}<div class="grp">תרגילים</div>` : ''}${s.ex.map(id => rowHtml(id, 1)).join('')}` : empty}
 <div class="pager">${SESSIONS.map(o => o.id === s.id ? '' : `<a href="#${o.id}"><small>מעבר אל</small>${o.n}</a>`).join('')}</div>
 ${SPRIG}<div class="foot">${FOOT}</div>${END}`;
+ if (s.id === 's4') { const el = document.getElementById('f-w36-email'); if (el) el.value = ['w36-email','w14-email','w34-email'].map(get).find(Boolean) || ''; practiceState(); }
 }
 
 function mine(){
