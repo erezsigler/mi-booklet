@@ -39,6 +39,7 @@ ul,ol{margin:0 0 14px;padding-inline-start:22px}li{margin-bottom:7px}
 li::marker{color:var(--pe)}
 .hdr{font-size:13px;color:var(--mu);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:4px}
 .tag{background:var(--pebox);color:var(--old);border-radius:12px;padding:1px 10px;font-weight:700;white-space:nowrap}
+.priv{font-size:14px;color:var(--quote);background:var(--pebox);border-radius:12px;padding:8px 12px;margin:0 0 16px}
 .motto{font-style:italic;color:var(--quote);margin:0 0 16px;text-wrap:pretty}
 .box{background:var(--pebox);border:1.5px solid var(--peline);border-radius:18px;padding:14px 16px;margin:14px 0}
 .box p:last-child,.box ul:last-child{margin-bottom:0}
@@ -377,8 +378,8 @@ ${h2('w-1-3-guide','דף הנחיה למראיינת')}
  quote:'',
  html:`<p>כתבו לעצמכם כמה שורות. נחזור לזה במפגש האחרון בעוד כחודש ונוכל לקבל קצת פרספקטיבה.</p>
 ${w('p17-a1','מה שאני רוצה לזכור מהיום הוא...',4)}${w('p17-a2','עד המפגש האחרון אני מקווה שאעשה...',4)}
-<p class="muted">שם: __________ · לפתוח ב־19.1.27</p>
-<div class="fbsend letter"><div class="w"><label for="f-w14-email">המייל שלי</label><input type="email" id="f-w14-email" data-k="w14-email" dir="ltr" autocomplete="email" inputmode="email"></div><button class="sendfb" data-letter="w14">שליחה למייל שלי ב־17.1</button><p class="muted" data-lstate="w14"></p></div>`},
+<p class="muted">שם: __________ · לפתוח לפני המפגש האחרון</p>
+<div class="fbsend letter"><div class="w"><label for="f-w14-email">המייל שלי</label><input type="email" id="f-w14-email" data-k="w14-email" dir="ltr" autocomplete="email" inputmode="email"></div><button class="sendfb" data-letter="w14">שליחה למייל שלי</button><p class="muted" data-lstate="w14"></p></div>`},
 'd-2-1': {num:'2.1', tag:'מפגש 2', name:'שפת שינוי: מה לשמוע', title:'שפת שינוי: מה לשמוע',
  quote:'״לפעמים שפת שינוי מסתתרת ממש מתחת לפני השטח, כמו גחלים לוחשות. נשיפה קלה שלכם, והן עשויות להתלקח.״ (מילר ורולניק)',
  html:`<p>שפת שינוי היא כל מה שהאדם אומר שתומך בתנועה לעבר שינוי. שפת שימור היא כל מה שהוא אומר שתומך במצב הקיים. שתיהן מוגדרות תמיד ביחס ליעד מסוים.</p>
@@ -661,10 +662,10 @@ const KEYS = {}, LABELS = {};
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyPX_DBgHu3Btl0ICZ09tidr6Arn39WJC-HgHGmBGDp8aOINebrsWE9qiRGBJFlhuJ8/exec'; // כתובת ה-Web App של Apps Script שמוסיפה שורה לגיליון המשוב
 const FB_KEYS = [0,1,2,3].flatMap(i => ['fbm'+i+'-s','fbm'+i+'-c']).concat([0,1,2,3,4].flatMap(i => ['fbp'+i+'-s','fbp'+i+'-c']), ['fb-use','fb-one','fb-imp','fb-rec','fb-why']);
 const LETTERS = {
- w14: {title:'מכתב לעצמי', parts:[['מה שאני רוצה לזכור מהיום הוא...','p17-a1'],['עד המפגש האחרון אני מקווה שאעשה...','p17-a2']], at:LETTER_AT, btn:'שליחה למייל שלי ב־17.1', when:'ביום ראשון, 17.1.27, בשעה 12:00'},
+ w14: {title:'מכתב לעצמי', parts:[['מה שאני רוצה לזכור מהיום הוא...','p17-a1'],['עד המפגש האחרון אני מקווה שאעשה...','p17-a2']], at:LETTER_AT, btn:'שליחה למייל שלי', when:'לפני המפגש האחרון'},
  w34: {title:'הבהרת כוונות', parts:[['מה שאני רוצה לזכור מהסדנה הוא...','w34-a'],['בחודש הקרוב אני מתכננת...','w34-b']], days:30, btn:'שליחה למייל שלי בעוד חודש', when:'בעוד חודש'}
 };
-function letterState(){ for (const el of app.querySelectorAll('[data-lstate]')) { const k = el.dataset.lstate, L = LETTERS[k], t = get(k+'-sent'); el.textContent = t ? 'המכתב תוזמן ב-' + t + ' ויגיע למייל ' + L.when + '. אפשר לשלוח שוב אם שינית משהו.' : 'המכתב יגיע למייל שלך ' + L.when + '. עד אז הוא נשמר בגיליון של ארז.'; } }
+function letterState(){ for (const el of app.querySelectorAll('[data-lstate]')) { const k = el.dataset.lstate, L = LETTERS[k], t = get(k+'-sent'); el.textContent = t ? 'המכתב תוזמן ב-' + t + ' ויגיע למייל ' + L.when + '. אפשר לשלוח שוב אם שינית משהו.' : 'המכתב נשמר אצל ארז ונשלח אלייך במייל ' + L.when + '.'; } }
 function sendLetter(btn){
  const k = btn.dataset.letter, L = LETTERS[k];
  const inp = app.querySelector(`[data-k="${k}-email"]`);
@@ -692,7 +693,7 @@ function sendPractice(btn){
   .catch(() => say('ההרשמה לא הצליחה. בדקי חיבור לאינטרנט ונסי שוב.'))
   .finally(() => { btn.disabled = false; btn.textContent = 'הרשמה להזמנה השבועית'; practiceState(); });
 }
-function fbState(){ const el = document.getElementById('fbstate'); if (!el) return; const t = get('fb-sent'); el.textContent = t ? 'המשוב נשלח ב-' + t + '. אפשר לשלוח שוב אם שינית משהו.' : 'המשוב נשלח לארז בלי שם.'; }
+function fbState(){ const el = document.getElementById('fbstate'); if (!el) return; const t = get('fb-sent'); el.textContent = t ? 'המשוב נשלח ב-' + t + '. אפשר לשלוח שוב אם שינית משהו.' : 'המשוב נשלח לארז בלבד, בלי שם, ומשמש לשיפור הסדנה.'; }
 function sendFb(btn){
  const values = FB_KEYS.map(k => get(k) || '');
  if (!values.some(v => v)) { say('עוד לא מילאת את המשוב'); return; }
@@ -720,7 +721,7 @@ ${SESSIONS.filter(s => s.id === 's4').map(s => { const n = s.info.length + s.ex.
 <div class="foot">${FOOT}</div>`;
 }
 
-const MAIL36 = `<div class="box mailbox"><p><b>הזמנה שבועית במייל</b></p><p>השאירו מייל, ובכל יום ראשון ב־12:00 תגיע הזמנה לתרגיל של השבוע עם קישור אליו בחוברת. אפשר להפסיק בכל רגע בקישור שבתחתית המייל.</p><div class="fbsend"><div class="w"><label for="f-w36-email">המייל שלי</label><input type="email" id="f-w36-email" data-k="w36-email" dir="ltr" autocomplete="email" inputmode="email"></div><button class="sendfb" id="sendpractice">הרשמה להזמנה השבועית</button><p class="muted" id="practicestate"></p></div></div>`;
+const MAIL36 = `<div class="box mailbox"><p><b>הזמנה שבועית במייל</b></p><p>השאירו מייל, ובכל יום ראשון ב־12:00 תגיע הזמנה לתרגיל של השבוע עם קישור אליו בחוברת. </p><p class="priv">🔒 כתובת המייל משמשת רק לשליחת תרגולים. אפשר להסיר בכל עת דרך הקישור שבכל מייל.</p><div class="fbsend"><div class="w"><label for="f-w36-email">המייל שלי</label><input type="email" id="f-w36-email" data-k="w36-email" dir="ltr" autocomplete="email" inputmode="email"></div><button class="sendfb" id="sendpractice">הרשמה להזמנה השבועית</button><p class="muted" id="practicestate"></p></div></div>`;
 function session(s){
  bar.innerHTML = `<a class="ib" href="#">‹ ראשי</a><span class="t">${s.n}</span>`;
  const empty = `<div class="empty">הדפים של ${s.n} יתווספו לקראת המפגש.</div>`;
@@ -744,20 +745,21 @@ function mine(){
   html += `<h3>${head}</h3>` + items.map(([k,v]) => { const e = document.createElement('div'); e.textContent = v; return `<div class="item"><b>${LABELS[k]||''}</b>${e.innerHTML}</div>`; }).join('') + `<a class="chip" href="#${id}">לדף</a>`;
  }
  app.innerHTML = `${BLOB}<div class="hdr"><span>סדנת ראיון מוטיבציוני</span><span class="tag">כל המפגשים</span></div><h1>הכתיבה שלי</h1>
-<p class="muted">כל מה שכתבת בחוברת, במקום אחד. נשמר רק בטלפון הזה.</p>
+<p class="muted">כל מה שכתבת בחוברת, במקום אחד.</p><p class="priv">🔒 הכתיבה שמורה בדפדפן הזה בלבד. ניקוי נתוני גלישה או מעבר לטלפון אחר ימחקו אותה.</p>
 ${html ? `<button class="ib" id="copyall">העתקת הכול</button><div class="mine">${html}</div>` : '<div class="empty">עוד לא נכתב כאן כלום. אפשר לכתוב בשדות שבתוך הדפים.</div>'}
 ${SPRIG}<div class="foot">${FOOT}</div>${END}`;
  const b = document.getElementById('copyall');
  if (b) b.onclick = () => { try { navigator.clipboard.writeText(all.trim()).then(() => say('הכתיבה הועתקה'), () => say('לא ניתן להעתיק בדפדפן הזה')); } catch(e) { say('לא ניתן להעתיק בדפדפן הזה'); } };
 }
 
+function privNote(h){ if (!/data-(k|c|o)=/.test(h)) return ''; return /data-(send|end|letter)=|id="sendfb"/.test(h) ? '<p class="priv">🔒 מה שתכתבי כאן נשמר רק בטלפון שלך. נשלח רק מה שתשלחי בכפתור השליחה.</p>' : '<p class="priv">🔒 מה שתכתבי כאן נשמר רק בטלפון שלך ולא נשלח לאף אחד.</p>'; }
 function sheet(id){
  const d = SHEETS[id], s = sessOf(id) || {id:'', n:'ראשי', info:[], ex:[]}, list = id === PRE ? [PRE] : BETWEEN_IDS.includes(id) ? BETWEEN_IDS : s.info.concat(s.ex), i = list.indexOf(id);
  const prev = list[i-1], next = list[i+1];
  bar.innerHTML = `${s.id ? '<a class="ib home" href="#" aria-label="לעמוד הראשי">⌂</a>' : ''}<a class="ib" href="#${s.id}">‹ ${s.n}</a><span class="t">${d.num ? d.num+' · ' : ''}${d.name}</span><button class="lnk" data-h="${id}" aria-label="העתקת קישור לדף">${LINK}</button>`;
  app.innerHTML = `${BLOB}<div class="hdr"><span>סדנת ראיון מוטיבציוני · ${kindOf(id)}${d.num ? ' '+d.num : ''} · ${d.name}</span><span class="tag">${d.tag}</span></div>
 <h1>${d.title}</h1>${d.quote ? `<p class="motto">${d.quote}</p>` : ''}
-${d.html}${notes(id)}
+${privNote(d.html)}${d.html}${notes(id)}
 <div class="pager">${prev ? `<a href="#${prev}"><small>הקודם</small>${SHEETS[prev].num} ${SHEETS[prev].name}</a>` : ''}${next ? `<a class="nx" href="#${next}"><small>הבא</small>${SHEETS[next].num} ${SHEETS[next].name}</a>` : ''}</div>
 ${art(SHEET_ART[id])}<div class="foot">${FOOT}</div>${END}`;
  frames();
