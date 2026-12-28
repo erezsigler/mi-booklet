@@ -226,7 +226,7 @@ ${w(x+'-c-best','שיקוף/שאלה טובים במיוחד',2)}${w(x+'-group',
 
 const sendBtn = (x, label, note) => `<div class="tlog" data-glog="${x}"></div><button class="sendfb" data-send="${x}">${label}</button><p class="muted" style="text-align:center">${note}</p>`;
 const ct = (n,en,kw,ex) => `<div class="ctr"><div class="ctn"><b>${n}</b><span class="en">${en}</span></div><div><div class="kw">${kw}</div><div class="say">${ex}</div></div></div>`;
-const bingo = (id,cells) => `<div class="bingo" data-board="${id}">${cells.map((c,i) => `<div class="bc" data-b="bingo-${id}-${i}"><button class="bt" type="button"><b>${c[0]}</b>${c[1]?`<span class="en">${c[1]}</span>`:''}</button><textarea data-k="bingo-${id}-${i}-t" rows="3" placeholder="המשפט ששמעתי" aria-label="המשפט ששמעתי: ${c[0]}"></textarea></div>`).join('')}</div>`;
+const bingo = (id,cells) => `<div class="bingo" data-board="${id}">${cells.map((c,i) => `<div class="bc" data-b="bingo-${id}-${i}"><button class="bt" type="button"><b>${c[0]}</b>${c[1]?`<span class="en">${c[1]}</span>`:''}</button><textarea data-k="bingo-${id}-${i}-t" rows="3" placeholder="ההיגד" aria-label="ההיגד: ${c[0]}"></textarea></div>`).join('')}</div>`;
 const DRUM = [['״אני שותה כמו כולם, זה לא באמת בעיה.״','שימור'],['״הייתי רוצה להתעורר בבוקר בלי כאב ראש.״','רצון'],['״פעם הייתי עובר שבוע שלם בלי לשתות.״','תיאור עבר'],['״אם אין בירה בבית, אני יכול לוותר.״','יכולת'],['״אין סיכוי שאני מוותר על הבירה עם החבר׳ה בשישי.״','שימור'],['״אם אמשיך ככה, אאבד את העבודה.״','סיבות'],['״מהשבוע אני לא קונה אלכוהול הביתה.״','מחויבות'],['״אשתי פשוט מגזימה.״','שימור'],['״אני חייב לעשות עם זה משהו.״','צורך'],['״הרופא אומר שאני חייב להפסיק.״','מה שאחרים רוצים'],['״אני מוכן לנסות שבוע בלי לשתות.״','הפעלה'],['״בבוקר אחרי ערב בלי לשתות אני מרגיש אחרת.״','סיבות (אזור אפור)'],['״השבוע לא שתיתי שלושה ערבים.״','צעדים'],['״מה זה משנה, גם ככה הכבד שלי כבר הרוס.״','שימור'],['״אולי אנסה לשתות רק בסופי שבוע.״','הפעלה'],['״כמה בכלל נחשב יותר מדי?״','שאלה'],['״חשוב לי שהילדים לא יראו אותי שיכור.״','סיבות'],['״אני לא מסוגל לעבור ערב בלי כוס.״','שימור'],['״הייתי רוצה להיות נוכח יותר בבית.״','רצון'],['״כבר דיברתי עם אשתי שלא תקנה יין.״','צעדים']];
 const choice = (k,label,opts,col,lo,hi) => `<div class="w"><label>${label}</label><div class="opts${col?' col':''}" data-o="${k}" data-l="${label}">${lo?`<small>${lo}</small>`:''}${opts.map(o => `<button data-val="${o}">${o}</button>`).join('')}${hi?`<small>${hi}</small>`:''}</div></div>`;
 const cnt = (k,label) => `<div class="cnt"><span class="l">${label}</span><button class="cb" data-c="${k}" data-d="-1" aria-label="פחות">−</button><output data-v="${k}">0</output><button class="cb" data-c="${k}" data-d="1" aria-label="עוד">+</button></div>`;
@@ -456,7 +456,7 @@ ${h2('d-2-3-s','סיכומים')}
 
 'w-2-1': {num:'2.1', tag:'מפגש 2', name:'בינגו שפת שינוי', title:'בינגו שפת שינוי',
  quote:'״לאן שתכוונו את תשומת לבכם, לשם תלך האנרגיה.״ (אוטו שרמר)',
- html:`<p class="muted">כתבו בכל משבצת את המשפט ששמעתן, והמשבצת תסומן. שורה מלאה, טור או אלכסון הם בינגו.</p>
+ html:`<p class="muted">קראו כל היגד, זהו את סוג שפת השינוי וכתבו את ההיגד במשבצת המתאימה. המשבצת תסומן. שורה מלאה, טור או אלכסון הם בינגו.</p>
 ${h2('w-2-1-a','לוח א')}
 ${bingo('a',[['רצון','Desire'],['יכולת','Ability'],['סיבות','Reasons'],['צורך','Need'],['שפת שינוי אחרת',''],['מחויבות','Commitment'],['הפעלה','Activation'],['צעדים','Taking steps'],['שפת שינוי אחרת','']])}
 ${h2('w-2-1-b','לוח ב')}
@@ -465,9 +465,10 @@ ${bingo('b',[['צעדים','Taking steps'],['צורך','Need'],['רצון','Desi
 
 'w-2-2': {num:'2.2', tag:'מפגש 2', name:'תיפוף לשפת שינוי', title:'תיפוף לשפת שינוי',
  quote:'״אתם לומדים במה אתם מאמינים באותה דרך שבה אחרים לומדים זאת: כשאתם שומעים את עצמכם מדברים.״ (דריל בם)',
- html:`<div class="box"><p><b>היעד:</b> גבר בן 45 שמפחית את שתיית האלכוהול.</p>
-<p><b>שפת שינוי מכינה (Preparatory):</b> תופפו על השולחן.<br><b>שפת שינוי מגייסת (Mobilizing):</b> מחאו כף.<br><b>כל השאר:</b> שתקו.</p></div>
-${h2('w-2-2-items','ההיגדים')}
+ html:`<p>הקשיבו לשיחה עם המתנדבת, והגיבו בצליל לכל היגד:</p>
+<div class="box"><p><b>שפת שינוי מכינה (Preparatory):</b> אצבע צרדה.<br><b>שפת שינוי מגייסת (Mobilizing):</b> מחיאת כף.<br><b>כל השאר:</b> תיפוף על הברכיים.</p></div>
+${h2('w-2-2-items','היגדים לתרגול עצמי')}
+<p><b>היעד:</b> גבר בן 45 שמפחית את שתיית האלכוהול.</p>
 <p class="muted">לחצו על היגד כדי לראות את סוג ההיגד.</p>
 <ol class="drum">${DRUM.map((d,i) => `<li><button class="dr" data-dr="${i}"><span>${d[0]}</span><em>${d[1]}${/^(רצון|יכולת|סיבות|צורך)/.test(d[1]) ? ' · מכינה' : /^(מחויבות|הפעלה|צעדים)/.test(d[1]) ? ' · מגייסת' : ''}</em></button></li>`).join('')}</ol>
 <button class="ib" id="drall">הצגת כל הסוגים</button>`},
